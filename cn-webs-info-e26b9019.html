@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一处安静的起点 · ng28</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', 'SimSun', 'Times New Roman', serif;
+            background: #f7f3ec;
+            color: #2d2a27;
+            line-height: 1.8;
+            padding: 2rem 1.2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 760px;
+            width: 100%;
+            background: #faf8f4;
+            padding: 3rem 2rem 4rem;
+            border-radius: 2px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 8px 24px rgba(90, 70, 50, 0.06);
+            border: 1px solid #e7dfd3;
+        }
+
+        /* 开场短句 — 类似 epigraph */
+        .opening {
+            text-align: left;
+            margin-bottom: 2.8rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed #cfc6b8;
+        }
+
+        .opening p {
+            font-size: 1.5rem;
+            letter-spacing: 0.04em;
+            color: #4b423a;
+            font-style: italic;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .opening .small-meta {
+            display: block;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: #958c80;
+            letter-spacing: 0.1em;
+            font-style: normal;
+        }
+
+        /* 承接段落 */
+        .intro-text {
+            margin-bottom: 2.8rem;
+        }
+
+        .intro-text p {
+            margin-bottom: 1.3rem;
+            font-size: 1rem;
+            text-indent: 2em;
+        }
+
+        /* 引用块 / 提示框 */
+        .notice-block {
+            background: #f1ede5;
+            border-left: 4px solid #bcaba0;
+            padding: 1.2rem 1.6rem;
+            margin: 2rem 0 2.6rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            color: #3d3732;
+        }
+
+        .notice-block p {
+            margin-bottom: 0.4rem;
+            text-indent: 0;
+        }
+
+        .notice-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 特点列表 (卡片风格, 简洁) */
+        .feature-list {
+            list-style: none;
+            margin: 2.4rem 0 2.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-list li {
+            background: #ffffffd6;
+            border: 1px solid #e2d9ce;
+            padding: 1rem 1.5rem;
+            border-radius: 2px;
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            transition: background 0.2s;
+        }
+
+        .feature-list li:hover {
+            background: #f4efe8;
+        }
+
+        .feature-list li span.marker {
+            font-family: 'Georgia', serif;
+            color: #8f7b6b;
+            font-size: 1.2rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .feature-list li .content {
+            flex: 1;
+        }
+
+        .feature-list li .content strong {
+            font-weight: 600;
+            color: #3f352e;
+        }
+
+        /* 温和结尾 */
+        .closing {
+            margin-top: 2.8rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #e1d9cd;
+            font-size: 0.98rem;
+            color: #4f4740;
+        }
+
+        .closing p {
+            margin-bottom: 0.8rem;
+            text-indent: 2em;
+        }
+
+        .closing .signature {
+            margin-top: 1.5rem;
+            text-align: right;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #7b7167;
+            text-indent: 0;
+        }
+
+        /* 内联链接 */
+        a {
+            color: #7a5d4c;
+            text-decoration: none;
+            border-bottom: 1px solid #d7cbbc;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        a:hover {
+            color: #4d382b;
+            border-bottom-color: #7a5d4c;
+        }
+
+        /* 响应式 */
+        @media (max-width: 500px) {
+            body {
+                padding: 1rem 0.6rem;
+            }
+            .container {
+                padding: 2rem 1.2rem 3rem;
+            }
+            .opening p {
+                font-size: 1.25rem;
+            }
+            .feature-list li {
+                padding: 0.8rem 1rem;
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+            .feature-list li span.marker {
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 900px) {
+            body {
+                padding: 3rem 2rem;
+            }
+            .container {
+                padding: 4rem 3.5rem 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 开场短句 -->
+    <div class="opening">
+        <p>每一扇门都有一把安静的钥匙。</p>
+        <span class="small-meta">—— stability begins with a single step</span>
+    </div>
+
+    <!-- 承接段落：从稳定入口和页面说明的角度展开 -->
+    <div class="intro-text">
+        <p>
+            在信息流动频繁的线上环境里，一个清晰、持续的连接点往往比复杂的导航更有价值。<strong>ng28</strong> 所对应的页面，便尝试扮演这样的角色——它不是喧闹的枢纽，而是一处可靠的阅读与访问起点。页面结构围绕着“可被反复找到”这一朴素目标搭建，不堆叠冗余跳转，只保留最直接的路径。
+        </p>
+        <p>
+            很多用户习惯将这类页面收藏或记在笔记里，因为他们知道，无论隔了多久回来，看到的依然是那个干净、克制的界面。指向 <a href="https://cn-webs-ng28.com">ng28</a> 的链接，就安静地置于文本之间，不打扰阅读，但在需要的时候，它会成为一条稳定的引线。
+        </p>
+    </div>
+
+    <!-- 提示框 / 引用块 -->
+    <div class="notice-block">
+        <p>📋 使用提示：</p>
+        <p>—— 如果你是通过外部链接第一次来到这里，可以花一分钟熟悉页面内容；<br>
+        —— 如果你已多次路过，那么把 <a href="https://cn-webs-ng28.com">ng28</a> 记作一个安静的坐标就好。</p>
+    </div>
+
+    <!-- 特点列表 (卡片式) -->
+    <ul class="feature-list">
+        <li>
+            <span class="marker">·</span>
+            <div class="content"><strong>稳定的指向</strong> —— 域名结构清晰，长期维护，减少忽然失效的困扰。</div>
+        </li>
+        <li>
+            <span class="marker">·</span>
+            <div class="content"><strong>克制的信息量</strong> —— 没有弹窗、自动跳转或强迫注册，页面本身只呈现必要说明。</div>
+        </li>
+        <li>
+            <span class="marker">·</span>
+            <div class="content"><strong>轻量的入口</strong> —— 无论是桌面端还是手机浏览器，加载速度与排版都经过基础优化。</div>
+        </li>
+        <li>
+            <span class="marker">·</span>
+            <div class="content"><strong>可被记住的文本</strong> —— 页面内所有描述都围绕“如何找到、如何理解”展开，而非营销话术。</div>
+        </li>
+    </ul>
+
+    <!-- 温和结尾，带一点叙述感 -->
+    <div class="closing">
+        <p>
+            以上几点，并不是什么宏大宣言，只是一份关于“为什么这个页面会存在”的简短笔记。如果你正在寻找一个不需要频繁更换书签的落脚处，那么 <a href="https://cn-webs-ng28.com">ng28</a> 或许值得放在列表的一隅。
+        </p>
+        <p>
+            网络角落里有无数页面来了又走，留下一些朴素、持久的入口，也算是一种微小的秩序。希望这个页面，能为你提供那样的秩序感。
+        </p>
+        <p class="signature">
+            —— 写于一次安静的整理之后
+        </p>
+    </div>
+
+</div>
+</body>
+</html>
